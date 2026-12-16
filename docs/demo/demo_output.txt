@@ -1,0 +1,40 @@
+Q: When do GL actuals load?
+- GL actuals load through a scheduled import from the ERP trial balance.
+- They load from the general ledger on business day 3.
+- Source accounts map to plan accounts through the account mapping table.
+- Actuals are locked through the last closed month.
+
+Sources:
+- 04_integration.md > Integration > GL actuals
+- 03_versions.md > Versions > Actuals
+
+Q: What happens to unmapped accounts?
+- Unmapped accounts go to the Suspense account and are reviewed by the FP&A team each close.
+- Source accounts map to plan accounts through the account mapping table.
+
+Sources:
+- 04_integration.md > Integration > GL actuals
+
+Q: How is benefits calculated?
+Benefits = ACCT.Base_Salary * ACCT.Benefits_Rate
+It reads: Base_Salary, Benefits_Rate.
+
+Sources:
+- formulas.csv
+
+Q: What feeds Gross_Margin?
+Gross_Margin = ACCT.Revenue_Total - ACCT.Cost_of_Revenue
+It reads: Cost_of_Revenue, Revenue_Total.
+
+Sources:
+- formulas.csv
+
+Q: Where is Revenue_Total used?
+Revenue_Total is used by 1 formula account(s): Gross_Margin.
+
+Sources:
+- formulas.csv
+
+Q: What is the tax rate in Brazil?
+Not found in the model documentation.
+

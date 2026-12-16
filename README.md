@@ -42,11 +42,17 @@ planning-model-assistant chat --docs model_docs
 
 `ask` exits with code 1 when the answer is not found.
 
+## Known limits
+
+- It answers only from the documentation folder. If the documentation is old, the answers are old.
+- Search is keyword based (BM25). A question phrased with words the documentation never uses can come back as not found.
+- Formula answers read `ACCT.` references only. Other reference types in formulas are not traced.
+
 ## Tests
 
 ```
-pip install -e ".[test]"
-pytest
+pip install -r requirements-dev.txt
+python -m pytest -q
 ```
 
 ## Notes
@@ -57,3 +63,8 @@ pytest
 ## License
 
 MIT
+
+## Demo output
+
+`docs/demo` holds the output of `planning-model-assistant demo --out docs/demo`: the synthetic input files, the reports, and `demo_output.txt` with what the command prints. All names and numbers are invented.
+

@@ -2,4 +2,4 @@
 from .assistant import Answer, Assistant
 
 __all__ = ["Answer", "Assistant"]
-__version__ = "0.1.0"
+__version__ = "1.0.0"
