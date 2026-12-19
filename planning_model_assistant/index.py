@@ -5,7 +5,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 
-WORD = re.compile(r"[a-z0-9]+(?:[._][a-z0-9]+)*")
+WORD = re.compile(r"[^\W_]+(?:[._][^\W_]+)*")
 STOP = set("""a an the of to in on for and or is are was were be by with as at from that this
 these those it its what which who how where when does do did can i we you our your there their
 show tell me about list all any get gets got go goes going much many long often far us will would

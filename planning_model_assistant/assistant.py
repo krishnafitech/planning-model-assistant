@@ -33,7 +33,9 @@ USED_BY = [re.compile(p, re.I) for p in (
     r"\b(impact|effect) of\b.*@",
     r"\b(if|when)\b[^@]*@[^@]*\b(changes?|moves?|changed|is wrong|goes (up|down))\b",
     r"\b(chang(e|es|ed|ing)|updat(e|es|ing)|adjust(ing)?)\b[^@]*@",
-    r"\b(affected|impacted|driven) by\b[^@]*@",
+    r"\b(affected|impacted|driven|fed) by\b[^@]*@",
+    r"^[^@]*@ (feeds?|flows?|goes|rolls?|drives?|affects?|impacts?)( up)?( in ?to)?\b",
+    r"\b(pulls?|pulling|reads?|draws?|comes?|taken) (directly )?(from|on)\b[^@]*@",
 )]
 FEEDS = [re.compile(p, re.I) for p in (
     r"\b(feeds?|feeding|drives?|driving|determines?) (into )?(the )?@",
@@ -46,6 +48,9 @@ FEEDS = [re.compile(p, re.I) for p in (
     r"\b(makes? up|adds? up to|behind)\b[^@]*@",
     r"@.*\b(made (up )?(of|from)|built (up )?from|calculated|computed|derived|worked out|consist of|come from)\b",
     r"\bbreak ?down (of )?(the )?@",
+    r"\b(need|needed|required|takes?) to (work out|calculate|compute|get|build|derive)\b[^@]*@",
+    r"\b(is|are)\b[^@]*@.*\b(sum|total|product|combination|mix) of\b",
+    r"@ (is|are) (the )?(sum|total|product|combination|mix) of\b",
 )]
 
 
@@ -75,7 +80,7 @@ def not_found(text=NOT_FOUND, closest=()):
 
 
 class Assistant:
-    def __init__(self, docs_folder, min_score=1.0, min_coverage=0.4, synonyms=True):
+    def __init__(self, docs_folder, min_score=0.0, min_coverage=0.7, synonyms=True):
         self.sections = load_docs(docs_folder)
         self.index = BM25(self.sections)
         self.min_score = min_score
@@ -205,7 +210,7 @@ class Assistant:
 
         hits = self.search(question)
         if not hits or hits[0][0] < self.min_score or hits[0][1] < self.min_coverage:
-            return not_found(closest=[sec.ref for s, cov, sec in hits if cov >= 0.2])
+            return not_found(closest=[sec.ref for s, cov, sec in hits if cov >= 0.1])
         top = [(s, sec) for s, cov, sec in hits if s >= hits[0][0] * 0.5]
         picked = self._best_sentences(self.synonyms.expand(question), top)
         if not picked:

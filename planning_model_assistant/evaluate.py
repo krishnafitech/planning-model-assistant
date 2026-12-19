@@ -46,6 +46,7 @@ def score(assistant, questions):
             row["First"] = bool(hits) and hits[0] in want
             row["Top3"] = any(h in want for h in hits)
             row["Right"] = ans.found and any(s in want for s in ans.sources)
+            row["Pointed"] = row["Right"] or any(s in want for s in ans.closest)
         # every quoted sentence has to be in the section it names
         row["Quotes"] = len(ans.quotes)
         row["Quotes_OK"] = sum(" ".join(s.split()) in texts.get(ref, "") for s, ref in ans.quotes)
@@ -62,12 +63,13 @@ def summary(result):
     covered = result[~result.Type.isin(["dependency", "uncovered"])]
     if len(covered):
         out += ["| Covered questions | Number | Right section first | Right section in top 3 "
-                "| Answered, right section cited | Answered, wrong section | Not found |",
-                "|---|---|---|---|---|---|---|"]
+                "| Answered, right section cited | Answered, wrong section | Not found "
+                "| Answered, or right section in the closest list |",
+                "|---|---|---|---|---|---|---|---|"]
         for t, g in covered.groupby("Type", sort=False):
             wrong = g.Answered & ~g.Right.astype(bool)
             out.append(f"| {t} | {len(g)} | {pct(g.First)} | {pct(g.Top3)} | {pct(g.Right)} | {pct(wrong)} "
-                       f"| {pct(~g.Answered)} |")
+                       f"| {pct(~g.Answered)} | {pct(g.Pointed)} |")
         out.append("")
     unc, dep = result[result.Type == "uncovered"], result[result.Type == "dependency"]
     if len(unc):
