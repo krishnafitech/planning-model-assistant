@@ -1,0 +1,17 @@
+Account,Formula
+Contract_Freight,ACCT.Contract_Miles * ACCT.Contract_Rate
+Spot_Freight,ACCT.Spot_Loads * ACCT.Spot_Load_Price
+Freight_Revenue,ACCT.Contract_Freight + ACCT.Spot_Freight
+Fuel_Surcharge,ACCT.Contract_Freight * ACCT.Surcharge_Pct
+Warehousing_Revenue,ACCT.Pallet_Positions * ACCT.Occupancy_Pct * ACCT.Storage_Rate
+Total_Revenue,ACCT.Freight_Revenue + ACCT.Fuel_Surcharge + ACCT.Warehousing_Revenue
+Total_Miles,ACCT.Contract_Miles + ACCT.Spot_Miles + ACCT.Empty_Miles
+Fuel_Gallons,ACCT.Total_Miles / ACCT.Miles_Per_Gallon
+Fuel_Cost,ACCT.Fuel_Gallons * ACCT.Diesel_Price
+Maintenance_Cost,ACCT.Total_Miles * ACCT.Maintenance_Rate + ACCT.Accident_Repairs
+Driver_Wages,ACCT.Driver_Headcount * ACCT.Driver_Annual_Pay / 12
+Benefits_Cost,(ACCT.Driver_Wages + ACCT.Staff_Salaries) * ACCT.Benefits_Pct
+Direct_Cost,ACCT.Fuel_Cost + ACCT.Maintenance_Cost + ACCT.Driver_Wages
+Gross_Margin,ACCT.Total_Revenue - ACCT.Direct_Cost
+Operating_Income,ACCT.Gross_Margin - ACCT.Staff_Salaries - ACCT.Benefits_Cost - ACCT.Depreciation_Expense
+Operating_Ratio,(ACCT.Total_Revenue - ACCT.Operating_Income) / ACCT.Total_Revenue

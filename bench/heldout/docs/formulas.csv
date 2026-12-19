@@ -1,0 +1,18 @@
+Account,Formula
+Inpatient_Revenue,ACCT.Patient_Days * ACCT.Average_Daily_Rate
+Outpatient_Revenue,ACCT.Outpatient_Visits * ACCT.Revenue_Per_Visit
+Gross_Patient_Revenue,ACCT.Inpatient_Revenue + ACCT.Outpatient_Revenue
+Contract_Discounts,ACCT.Gross_Patient_Revenue * ACCT.Contract_Discount_Rate
+Bad_Debt_Provision,ACCT.Gross_Patient_Revenue * ACCT.Self_Pay_Share * 0.18
+Net_Patient_Revenue,ACCT.Gross_Patient_Revenue - ACCT.Contract_Discounts - ACCT.Bad_Debt_Provision
+Nursing_Hours,ACCT.Patient_Days * ACCT.Care_Hours_Per_Day
+Nursing_Base_Pay,ACCT.Nursing_Hours * ACCT.Nurse_Hourly_Rate
+Overtime_Pay,ACCT.Nursing_Hours * ACCT.Overtime_Share * ACCT.Nurse_Hourly_Rate * 1.5
+Agency_Cost,ACCT.Agency_Hours * ACCT.Agency_Hourly_Rate
+Payroll_Taxes,(ACCT.Nursing_Base_Pay + ACCT.Overtime_Pay) * ACCT.Payroll_Tax_Rate
+Total_Staff_Cost,ACCT.Nursing_Base_Pay + ACCT.Overtime_Pay + ACCT.Agency_Cost + ACCT.Payroll_Taxes
+Medical_Supplies_Cost,ACCT.Patient_Days * ACCT.Supply_Cost_Per_Day + ACCT.Outpatient_Visits * ACCT.Supply_Cost_Per_Visit
+Drug_Cost,ACCT.Patient_Days * ACCT.Drug_Cost_Per_Day * (1 + ACCT.Drug_Inflation_Rate)
+Total_Operating_Cost,ACCT.Total_Staff_Cost + ACCT.Medical_Supplies_Cost + ACCT.Drug_Cost + ACCT.Depreciation_Expense + ACCT.Shared_Service_Charge
+Operating_Margin,ACCT.Net_Patient_Revenue - ACCT.Total_Operating_Cost
+Operating_Margin_Percent,ACCT.Operating_Margin / ACCT.Net_Patient_Revenue * 100

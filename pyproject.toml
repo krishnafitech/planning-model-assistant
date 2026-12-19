@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "planning-model-assistant"
-version = "1.0.0"
+version = "1.1.0"
 description = "Answer questions about a planning model from its documentation, with sources"
 readme = "README.md"
 license = { text = "MIT" }
