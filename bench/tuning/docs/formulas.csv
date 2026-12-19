@@ -1,0 +1,14 @@
+Account,Formula
+Total_Revenue,ACCT.Subscription_Revenue + ACCT.Services_Revenue
+Subscription_Revenue,ACCT.Average_Seats * ACCT.Price_per_Seat
+Average_Seats,(ACCT.Opening_Seats + ACCT.Closing_Seats) / 2
+Closing_Seats,ACCT.Opening_Seats + ACCT.New_Seats - ACCT.Churned_Seats
+Services_Revenue,ACCT.Billable_Days * ACCT.Day_Rate
+Employer_Contributions,ACCT.Base_Salary * ACCT.Contribution_Rate
+Personnel_Cost,ACCT.Base_Salary + ACCT.Bonus + ACCT.Employer_Contributions
+Travel_Cost,ACCT.Headcount * ACCT.Trips_per_Worker * ACCT.Cost_per_Trip
+Operating_Expenses,ACCT.Personnel_Cost + ACCT.Travel_Cost + ACCT.Allocated_IT
+Allocated_IT,ACCT.Shared_IT_Cost * ACCT.Headcount / ACCT.Total_Headcount
+Gross_Profit,ACCT.Total_Revenue - ACCT.Cost_of_Sales
+Operating_Profit,ACCT.Gross_Profit - ACCT.Operating_Expenses
+Revenue_per_Head,ACCT.Total_Revenue / ACCT.Headcount

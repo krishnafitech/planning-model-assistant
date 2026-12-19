@@ -1,0 +1,91 @@
+Question,Type,Expected
+When does the fiscal year start?,documentation,01_calendar_versions.md > Calendar and versions > Fiscal calendar
+When does Budget FY28 open for input?,documentation,01_calendar_versions.md > Calendar and versions > Budget version
+How many months does the rolling forecast cover?,documentation,01_calendar_versions.md > Calendar and versions > Rolling forecast
+Who can change the actuals version?,documentation,01_calendar_versions.md > Calendar and versions > Actuals version
+How long are snapshots kept?,documentation,01_calendar_versions.md > Calendar and versions > Snapshots
+How many cost centers are in the model?,documentation,02_structure.md > Structure > Levels
+Which customer segments are planned?,documentation,02_structure.md > Structure > Customer segments
+What happens to a retired product?,documentation,02_structure.md > Structure > Products
+How are accounts grouped?,documentation,02_structure.md > Structure > Account structure
+When is the price per seat reviewed?,documentation,03_sheets.md > Sheets > Subscription revenue
+What is the target utilisation for services?,documentation,03_sheets.md > Sheets > Services revenue
+What is the merit increase?,documentation,03_sheets.md > Sheets > Personnel
+What is the average cost per trip?,documentation,03_sheets.md > Sheets > Travel
+Over how many months are laptops depreciated?,documentation,03_sheets.md > Sheets > Capital expenditure
+How is rent allocated?,documentation,03_sheets.md > Sheets > Allocations
+On which working day are actuals imported from the general ledger?,documentation,04_integrations.md > Integrations > General ledger load
+When are workers imported from the HR system?,documentation,04_integrations.md > Integrations > Worker load
+Which opportunities are used from the CRM system?,documentation,04_integrations.md > Integrations > CRM load
+Where do unmapped ledger accounts go?,documentation,04_integrations.md > Integrations > Account mapping
+When are budget exchange rates fixed?,documentation,04_integrations.md > Integrations > Exchange rates
+Who gives the final approval of the budget?,documentation,05_process_security.md > Process and security > Submission and approval
+Who can see salary detail?,documentation,05_process_security.md > Process and security > Access
+How is a new user requested?,documentation,05_process_security.md > Process and security > New users
+When is the management report published?,documentation,05_process_security.md > Process and security > Monthly reports
+Which sheets open slowly?,documentation,05_process_security.md > Process and security > Known issues
+How far ahead does the monthly outlook go?,everyday,01_calendar_versions.md > Calendar and versions > Rolling forecast
+What month does our financial year begin?,everyday,01_calendar_versions.md > Calendar and versions > Fiscal calendar
+What is the deadline for putting in next year's numbers?,everyday,01_calendar_versions.md > Calendar and versions > Budget version
+Can I type over last month's real numbers?,everyday,01_calendar_versions.md > Calendar and versions > Actuals version
+Do we keep old copies of the budget?,everyday,01_calendar_versions.md > Calendar and versions > Snapshots
+How many teams do we plan for?,everyday,02_structure.md > Structure > Levels
+How do we split our customers?,everyday,02_structure.md > Structure > Customer segments
+Do discontinued products disappear?,everyday,02_structure.md > Structure > Products
+Who looks after each account?,everyday,02_structure.md > Structure > Account structure
+How do we work out sales from subscriptions?,everyday,03_sheets.md > Sheets > Subscription revenue
+How busy do we expect consultants to be?,everyday,03_sheets.md > Sheets > Services revenue
+How much of a raise do people get and when?,everyday,03_sheets.md > Sheets > Personnel
+What do we assume a flight and hotel costs per person?,everyday,03_sheets.md > Sheets > Travel
+How long until a computer is written off?,everyday,03_sheets.md > Sheets > Capital expenditure
+How are shared costs spread over teams?,everyday,03_sheets.md > Sheets > Allocations
+When do the books come in each month?,everyday,04_integrations.md > Integrations > General ledger load
+What happens to someone who left the company?,everyday,04_integrations.md > Integrations > Worker load
+How often is the sales pipeline refreshed?,everyday,04_integrations.md > Integrations > CRM load
+What happens when a GL code has no match?,everyday,04_integrations.md > Integrations > Account mapping
+Which currency rates do we use for the budget?,everyday,04_integrations.md > Integrations > Exchange rates
+Who signs off my numbers?,everyday,05_process_security.md > Process and security > Submission and approval
+Can I see what my colleagues earn?,everyday,05_process_security.md > Process and security > Access
+How do I get a login for a new joiner?,everyday,05_process_security.md > Process and security > New users
+When do I get the monthly pack?,everyday,05_process_security.md > Process and security > Monthly reports
+Why is my sheet so slow?,everyday,05_process_security.md > Process and security > Known issues
+What is the corporate tax rate?,uncovered,
+When are salaries paid?,uncovered,
+How many vacation days do workers get?,uncovered,
+What is the name of the bank?,uncovered,
+Who audits the company?,uncovered,
+What was revenue last year?,uncovered,
+What is the bonus target for sales managers?,uncovered,
+How do I reset my password?,uncovered,
+What is the dividend policy?,uncovered,
+Which ERP vendor do we use?,uncovered,
+What is the rent of the Pune office?,uncovered,
+How many customers did we lose in March?,uncovered,
+What is the training budget?,uncovered,
+Is the cash flow statement planned?,uncovered,
+What is the discount limit for Enterprise customers?,uncovered,
+Who is the chief executive?,uncovered,
+What is the inflation assumption?,uncovered,
+How are intercompany loans planned?,uncovered,
+When is the next board meeting?,uncovered,
+What is the price of the top product?,uncovered,
+What feeds Total_Revenue?,dependency,Services_Revenue;Subscription_Revenue
+What depends on Base_Salary?,dependency,Employer_Contributions;Personnel_Cost
+How is travel cost calculated?,dependency,Cost_per_Trip;Headcount;Trips_per_Worker
+Which accounts use Headcount?,dependency,Allocated_IT;Revenue_per_Head;Travel_Cost
+What goes into Operating Expenses?,dependency,Allocated_IT;Personnel_Cost;Travel_Cost
+Where is Total Revenue used?,dependency,Gross_Profit;Revenue_per_Head
+What is the formula for Closing_Seats?,dependency,Churned_Seats;New_Seats;Opening_Seats
+"If Opening Seats changes, what else changes?",dependency,Average_Seats;Closing_Seats
+What does Gross_Profit depend on?,dependency,Cost_of_Sales;Total_Revenue
+What is affected by Personnel_Cost?,dependency,Operating_Expenses
+What makes up personnel cost?,dependency,Base_Salary;Bonus;Employer_Contributions
+What does Gross Profit feed into?,dependency,Operating_Profit
+What are the inputs to Services_Revenue?,dependency,Billable_Days;Day_Rate
+Which formulas reference Employer_Contributions?,dependency,Personnel_Cost
+What drives subscription revenue?,dependency,Average_Seats;Price_per_Seat
+Who uses Operating_Expenses?,dependency,Operating_Profit
+How do we get to Operating Profit?,dependency,Gross_Profit;Operating_Expenses
+What is the impact of changing Shared_IT_Cost?,dependency,Allocated_IT
+What is Revenue per Head made of?,dependency,Headcount;Total_Revenue
+What else moves when Average_Seats goes up?,dependency,Subscription_Revenue

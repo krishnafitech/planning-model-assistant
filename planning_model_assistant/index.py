@@ -8,7 +8,18 @@ from dataclasses import dataclass
 WORD = re.compile(r"[a-z0-9]+(?:[._][a-z0-9]+)*")
 STOP = set("""a an the of to in on for and or is are was were be by with as at from that this
 these those it its what which who how where when does do did can i we you our your there their
-show tell me about list all any""".split())
+show tell me about list all any get gets got go goes going much many long often far us will would
+should could have has had been being am so if then than there here some why happen happens need
+needs want please put""".split())
+
+
+def stem(w):
+    """Light plural stem, so "rates" matches "rate". Nothing else is cut."""
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+        return w[:-1]
+    return w
 
 
 def tokens(text):
@@ -16,9 +27,9 @@ def tokens(text):
     for w in WORD.findall(text.lower()):
         if w in STOP:
             continue
-        out.append(w)
+        out.append(stem(w))
         if "." in w or "_" in w:                 # ACCT.Revenue_Total -> also revenue, total
-            out.extend(p for p in re.split(r"[._]", w) if p and p not in STOP)
+            out.extend(stem(p) for p in re.split(r"[._]", w) if p and p not in STOP)
     return out
 
 
@@ -34,7 +45,7 @@ class Section:
 
 
 def split_markdown(name, text):
-    sections, path, buf = [], [], []
+    sections, path, buf, fenced = [], [], [], False
 
     def flush():
         body = "\n".join(buf).strip()
@@ -42,7 +53,10 @@ def split_markdown(name, text):
             sections.append(Section(name, " > ".join(path), body))
 
     for line in text.splitlines():
-        m = re.match(r"^(#{1,6})\s+(.*)$", line)
+        if line.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+            continue
+        m = None if fenced else re.match(r"^(#{1,6})\s+(.*?)\s*#*$", line)
         if m:
             flush()
             buf = []
@@ -54,16 +68,28 @@ def split_markdown(name, text):
     return sections
 
 
+def read_text(path):
+    """Read a file as UTF-8, or as Windows text when it is not valid UTF-8."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace")
+
+
 def load_docs(folder):
     """Read .md and .txt files under a folder into sections."""
+    if not os.path.isdir(folder):
+        raise ValueError(f"Documentation folder not found: {folder}")
     sections = []
-    for root, _, files in os.walk(folder):
+    for root, dirs, files in os.walk(folder):
+        dirs.sort()
         for f in sorted(files):
             if f.lower().endswith((".md", ".txt")):
                 path = os.path.join(root, f)
-                with open(path, encoding="utf-8") as fh:
-                    rel = os.path.relpath(path, folder)
-                    sections.extend(split_markdown(rel, fh.read()))
+                rel = os.path.relpath(path, folder).replace(os.sep, "/")
+                sections.extend(split_markdown(rel, read_text(path)))
     if not sections:
         raise ValueError(f"No .md or .txt documentation found in {folder}")
     return sections
@@ -79,17 +105,24 @@ class BM25:
         df = Counter(t for d in self.docs for t in d)
         n = len(self.docs)
         self.idf = {t: math.log(1 + (n - c + 0.5) / (c + 0.5)) for t, c in df.items()}
+        self.unseen = math.log(1 + (n + 0.5) / 0.5)   # a word the documentation never uses
 
-    def search(self, query, k=3):
-        q = tokens(query)
+    def _term(self, t, i):
+        f = self.docs[i].get(t, 0)
+        if not f:
+            return 0.0
+        return self.idf[t] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * self.lens[i] / self.avg))
+
+    def search(self, groups, k=3):
+        """groups: a question string, or a list of {term: weight} from Synonyms.expand.
+
+        Each question word counts once per section: the best of the word itself and its synonyms.
+        """
+        if isinstance(groups, str):
+            groups = [{t: 1.0} for t in dict.fromkeys(tokens(groups))]
         scores = []
-        for i, d in enumerate(self.docs):
-            s = 0.0
-            for t in q:
-                if t not in d:
-                    continue
-                f = d[t]
-                s += self.idf[t] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * self.lens[i] / self.avg))
+        for i in range(len(self.docs)):
+            s = sum(max((w * self._term(t, i) for t, w in g.items()), default=0.0) for g in groups)
             scores.append((s, i))
-        scores.sort(reverse=True)
+        scores.sort(key=lambda x: (-x[0], x[1]))
         return [(round(s, 3), self.sections[i]) for s, i in scores[:k] if s > 0]
