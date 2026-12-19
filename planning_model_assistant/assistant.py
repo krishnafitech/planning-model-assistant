@@ -63,6 +63,7 @@ class Answer:
     accounts: list = field(default_factory=list)  # dependency answers: the accounts in the answer
     quotes: list = field(default_factory=list)    # text answers: (sentence, source) pairs
     closest: list = field(default_factory=list)   # not found: sections to look at, not an answer
+    hint: str = ""                                # not found: how to ask about an account
 
     def render(self):
         out = [self.text]
@@ -70,6 +71,8 @@ class Answer:
             out += ["", "Sources:"] + [f"[{i}] {s}" for i, s in enumerate(self.sources, 1)]
         elif self.sources:
             out += ["", f"Source: {self.sources[0]}"]
+        if self.hint:
+            out += ["", self.hint]
         if self.closest:
             out += ["", "Closest sections (they may not answer it):"] + [f"- {s}" for s in self.closest]
         return "\n".join(out)
@@ -210,7 +213,12 @@ class Assistant:
 
         hits = self.search(question)
         if not hits or hits[0][0] < self.min_score or hits[0][1] < self.min_coverage:
-            return not_found(closest=[sec.ref for s, cov, sec in hits if cov >= 0.1])
+            ans = not_found(closest=[sec.ref for s, cov, sec in hits if cov >= 0.1])
+            named = [n for n, _ in self._mentions(question)] if self.formulas is not None else []
+            if named:
+                ans.hint = (f'{named[0]} is in formulas.csv. Ask "What feeds {named[0]}?" '
+                            f'or "Where is {named[0]} used?"')
+            return ans
         top = [(s, sec) for s, cov, sec in hits if s >= hits[0][0] * 0.5]
         picked = self._best_sentences(self.synonyms.expand(question), top)
         if not picked:

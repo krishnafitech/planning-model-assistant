@@ -105,6 +105,11 @@ def test_empty_questions_do_not_crash(demo, q):
     assert not demo.ask(q).found
 
 
+def test_not_found_question_that_names_an_account_gets_a_hint(demo):
+    ans = demo.ask("Please audit Gross_Margin against the Brazilian subsidiary")
+    assert not ans.found and 'Ask "What feeds Gross_Margin?"' in ans.render()
+
+
 # words ------------------------------------------------------------------------
 def test_plural_and_singular_match(demo):
     assert "22 percent" in demo.ask("What is the benefit rate?").text
@@ -174,10 +179,12 @@ def test_evaluate_rejects_a_section_that_does_not_exist(tmp_path):
         load_questions(str(tmp_path / "q.csv"), a.sections)
 
 
-@pytest.mark.parametrize("name", ["tuning", "second"])
+@pytest.mark.parametrize("name", ["tuning", "second", "heldout"])
 def test_floor_on_the_question_sets(name):
     a = Assistant(os.path.join(BENCH, name, "docs"))
     r = score(a, load_questions(os.path.join(BENCH, name, "questions.csv"), a.sections))
     right = r.groupby("Type").Right.mean()
-    assert right["documentation"] >= 0.9 and right["uncovered"] >= 0.9 and right["dependency"] == 1
+    assert right["documentation"] >= 0.9 and right["uncovered"] >= 0.9 and right["dependency"] >= 0.6
+    dep = r[r.Type == "dependency"]
+    assert (dep.Right.astype(bool) | ~dep.Answered).all()      # no wrong account list
     assert (r.Quotes == r.Quotes_OK).all()

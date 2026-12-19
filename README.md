@@ -6,18 +6,31 @@ Planning Model Assistant answers questions about a model from its own documentat
 
 ## How it answers
 
-- Dependency questions ("What feeds Gross_Margin?", "Where is Base_Salary used?") are answered from `formulas.csv` by parsing `ACCT.` references. These answers are exact.
-- Other questions are matched to documentation sections with BM25 search. The most relevant sentences are quoted, taken across the best matching sections, each with its source.
-- A question is answered only when the best section scores high enough and covers at least half of the question's weighted terms. Otherwise the answer is "Not found in the model documentation."
+- Dependency questions ("What feeds Gross_Margin?", "What depends on Base_Salary?") are answered from `formulas.csv` by parsing `ACCT.` references. Both directions are handled, and only direct references are listed.
+- Other questions are matched to documentation sections with BM25 search. The most relevant sentences are quoted word for word, and each carries the number of its source.
+- A question is answered only when at least 70% of its weighted words appear in the best section, as such or through a synonym. Otherwise the answer is "Not found in the model documentation", followed by the closest sections as a place to look. Those are pointers, not an answer.
+- A built-in list of common finance synonyms (outlook for forecast, leaver for terminated) helps with everyday words. Add your own in `synonyms.csv`.
 
 No external service is used. Everything runs locally.
+
+## How well it works
+
+Three documentation sets with questions and known answers are in `bench/`. The settings were chosen on the first two. The third was written separately after that, and these are its results (105 questions, 32 sections):
+
+| Question type | Number | Result |
+|---|---|---|
+| In the documentation's own words | 30 | 29 answered from the right section, 1 not found |
+| In everyday words | 30 | 0 answered from the right section, 1 from a wrong one, 29 not found. The right section is in the closest list for 70% |
+| Not covered by the documentation | 25 | 23 not found, 2 answered by mistake |
+| What feeds an account, where it is used | 20 | 13 right, 7 not found, none wrong |
+
+So it works when people use the documentation's words, and for everyday words it is a pointer to the right page until the team adds its own synonyms. Details are in [docs/benchmark.md](docs/benchmark.md).
 
 ## Documentation folder
 
 - Any number of `.md` or `.txt` files. Headings (`#`, `##`, ...) define the sections and appear in the source line.
 - Optional `formulas.csv` with columns `Account, Formula`, where formulas reference accounts as `ACCT.Name`.
-
-A model documentation export, such as the output of a model documentation tool, works as is when it is in this shape.
+- Optional `synonyms.csv` with columns `Term, Means`, for example `run rate, trailing average`.
 
 ## Install
 
@@ -31,7 +44,7 @@ pip install -e .
 planning-model-assistant demo --out demo_docs
 ```
 
-This writes a small sample documentation folder and asks six sample questions, including one it should refuse.
+This writes a small sample documentation folder and asks seven sample questions, including one it should refuse.
 
 ## Ask your own questions
 
@@ -42,11 +55,23 @@ planning-model-assistant chat --docs model_docs
 
 `ask` exits with code 1 when the answer is not found.
 
+Add `--log not_found.csv` to collect the questions it cannot answer, with the closest sections. That list shows which synonyms to add and which topics the documentation misses.
+
+## Test it on your own documentation
+
+```
+planning-model-assistant evaluate --docs model_docs --questions questions.csv
+```
+
+`questions.csv` has the columns `Question, Type, Expected`. For a normal question, `Expected` is the section (`file.md > Heading > Subheading`). With `Type` set to `uncovered`, the right answer is "not found". With `Type` set to `dependency`, `Expected` is the account names joined with `;`.
+
 ## Known limits
 
 - It answers only from the documentation folder. If the documentation is old, the answers are old.
-- Search is keyword based (BM25). A question phrased with words the documentation never uses can come back as not found.
+- Search is keyword based. Everyday wording usually comes back as not found, with the closest sections.
+- "Not found" is not certain. A question that shares most of its words with a section can still get an answer that does not fit, so read the quoted source.
 - Formula answers read `ACCT.` references only. Other reference types in formulas are not traced.
+- Dependency questions in unusual wording come back as not found. "What feeds X?" and "Where is X used?" always work.
 
 ## Tests
 
@@ -58,7 +83,7 @@ python -m pytest -q
 ## Notes
 
 - Demo documentation describes a fictional company.
-- Thresholds (`min_score`, `min_coverage`) are arguments of `Assistant` in `planning_model_assistant/assistant.py`.
+- Thresholds (`min_coverage`, `min_score`) are arguments of `Assistant` in `planning_model_assistant/assistant.py`.
 
 ## License
 
