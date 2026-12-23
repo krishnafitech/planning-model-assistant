@@ -35,7 +35,22 @@ So the cut-off went up to 70%, the lowest of the values tried that refuses at le
 
 ## What this means in use
 
-Use it for questions in the model's own vocabulary and for formula dependencies. For everyday wording, collect the not-found questions with `--log` and add the team's words to `synonyms.csv`. How much that helps on real questions has not been measured.
+Use it for questions in the model's own vocabulary and for formula dependencies. For everyday wording, collect the not-found questions with `--log` and add the team's words to `synonyms.csv`. The next section measures how far that goes.
+
+## A team's own synonym list
+
+The heldout set has 30 questions in everyday words. Every second one, 15 questions, plays the part of a team's not-found log. I wrote `bench/heldout/team_synonyms.csv` (33 entries) from those 15 questions and the sections they belong to, without looking at the other 15. The script is `bench/team_synonyms.py` and its output is in [team_synonyms_run.md](team_synonyms_run.md).
+
+| Everyday questions | Answered before | Answered with the team list | Right section first, before | With the team list |
+|---|---|---|---|---|
+| The 15 the list was written from | 0 | 7 | 8 | 14 |
+| The 15 not seen | 0 | 0 | 8 | 8 |
+
+- The list fixes the questions it was written from: 7 of 15 are now answered from the right section, and the right section comes first for 14.
+- It does nothing for questions nobody has logged yet. Each new everyday question brings its own new words.
+- It does no harm. Questions in the documentation's own words stay at 29 of 30, uncovered questions refused stay at 23 of 25, and dependency questions stay at 13 of 20. No new wrong answers.
+- So the list is worth keeping for the questions people really repeat, and the not-found log is the way to find those. It will not make the assistant understand everyday language in general.
+- This is one split of 15 and 15 synthetic questions, and I wrote the list myself. One question is 7 points.
 
 ## Limits
 

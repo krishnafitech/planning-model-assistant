@@ -24,7 +24,7 @@ Three documentation sets with questions and known answers are in `bench/`. The s
 | Not covered by the documentation | 25 | 23 not found, 2 answered by mistake |
 | What feeds an account, where it is used | 20 | 13 right, 7 not found, none wrong |
 
-So it works when people use the documentation's words, and for everyday words it is a pointer to the right page until the team adds its own synonyms. Details are in [docs/benchmark.md](docs/benchmark.md).
+So it works when people use the documentation's words, and for everyday words it is a pointer to the right page. A team's own synonym list fixes the wordings it was written from (7 of 15 answered, up from 0) and does not carry over to new wordings (0 of 15). Details are in [docs/benchmark.md](docs/benchmark.md).
 
 ## Documentation folder
 
