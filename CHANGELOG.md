@@ -1,5 +1,9 @@
 # Changelog
 
+## Benchmark addition, no code change
+
+- New script `bench/team_synonyms.py` and list `bench/heldout/team_synonyms.csv`: how much a team's own synonym list helps. On the 15 everyday questions the list was written from, answers go from 0 to 7 and the right section comes first for 14, up from 8. On 15 everyday questions not seen, nothing changes. Other question types are unchanged. Written up in docs/benchmark.md.
+
 ## 1.1.0 (19 Dec 2026)
 
 - Fix: "What depends on X?" was answered as "what feeds X", and some other phrasings also got the wrong direction. On the held-out set 1.0.0 gives a wrong account list for 5 of 20 dependency questions. 1.1.0 gives none (13 right, 7 not found).
