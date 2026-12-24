@@ -1,0 +1,106 @@
+Question,Type,Expected
+When do the budget templates open and close?,documentation,model_basics.md > Model Basics > Planning Calendar
+On which working day are the actuals for a month final?,documentation,model_basics.md > Model Basics > Planning Calendar | data_and_allocations.md > Data Loads and Allocations > Data Loads > General Ledger Load
+What is the naming of the annual budget version?,documentation,model_basics.md > Model Basics > Versions > Budget Version
+How many months ahead does the rolling forecast look?,documentation,model_basics.md > Model Basics > Versions > Rolling Forecast
+Which inputs can be changed in a scenario?,documentation,model_basics.md > Model Basics > Versions > Scenario Versions
+Which entity holds the shared services?,documentation,model_structure.md > Model Structure > Hospitals and Entities
+In which entity are transactions between entities eliminated?,documentation,model_structure.md > Model Structure > Hospitals and Entities
+What does the first digit of the department number show?,documentation,model_structure.md > Model Structure > Departments
+Are revenue and cost both entered as positive numbers?,documentation,model_structure.md > Model Structure > Account Conventions
+At which rate are the figures of the Altmoor hospital translated?,documentation,model_structure.md > Model Structure > Currency and Inflation > Exchange Rates
+What is the drug price inflation per year?,documentation,model_structure.md > Model Structure > Currency and Inflation > Inflation Rates
+What happens when occupancy is above 95 percent of the available beds?,documentation,patient_revenue.md > Patient Revenue > Inpatient Revenue
+What is the standard no-show share?,documentation,patient_revenue.md > Patient Revenue > Outpatient Revenue
+Into which payer groups are patients split?,documentation,patient_revenue.md > Patient Revenue > Payer Mix
+How much is the provision for unpaid bills from self-pay patients?,documentation,patient_revenue.md > Patient Revenue > Bad Debt
+How is a vacant position costed?,documentation,workforce_planning.md > Workforce Planning > Positions and Vacancies
+What is the minimum staffing of nurses on wards by day and at night?,documentation,workforce_planning.md > Workforce Planning > Nursing Shifts > Shift Pattern
+What is the default share of overtime?,documentation,workforce_planning.md > Workforce Planning > Nursing Shifts > Overtime
+What share of the total nursing hours of a ward may temporary nurses from agencies cover?,documentation,workforce_planning.md > Workforce Planning > Nursing Shifts > Agency Nurses
+When does the yearly pay increase take effect?,documentation,workforce_planning.md > Workforce Planning > Pay Increases
+When does the purchasing team update the cost rates for consumables?,documentation,supplies_and_equipment.md > Supplies and Equipment > Medical Supplies > Consumables
+Who confirms the drug cost rates every quarter?,documentation,supplies_and_equipment.md > Supplies and Equipment > Medical Supplies > Drug Costs
+Which requests go to the investment committee?,documentation,supplies_and_equipment.md > Supplies and Equipment > Equipment > Capital Requests
+Over how many years are imaging machines written off?,documentation,supplies_and_equipment.md > Supplies and Equipment > Equipment > Depreciation
+At what time is the general ledger loaded every night?,documentation,data_and_allocations.md > Data Loads and Allocations > Data Loads > General Ledger Load
+When does the file from the hospital information system arrive?,documentation,data_and_allocations.md > Data Loads and Allocations > Data Loads > Patient Statistics Load
+What happens if a load contains an unknown department or account?,documentation,data_and_allocations.md > Data Loads and Allocations > Data Loads > Load Errors
+By which key is cleaning shared out to the hospitals?,documentation,data_and_allocations.md > Data Loads and Allocations > Shared Service Allocations
+Which roles are there and what do planners see?,documentation,governance_and_reporting.md > Governance and Reporting > Access Roles
+How long is the log of user changes kept?,documentation,governance_and_reporting.md > Governance and Reporting > Data Retention
+Can I get a cash flow view out of this thing?,everyday,model_basics.md > Model Basics > Purpose and Scope
+What month does our financial year start in?,everyday,model_basics.md > Model Basics > Planning Calendar
+"The auditors want a correction after year end, which month does it land in?",everyday,model_basics.md > Model Basics > Planning Calendar
+"We found a mistake in this year's signed-off budget, can we still fix it there?",everyday,model_basics.md > Model Basics > Versions > Budget Version
+How often do we redo the outlook?,everyday,model_basics.md > Model Basics > Versions > Rolling Forecast
+"I'd like to play with a what-if case, how many can we have going at once?",everyday,model_basics.md > Model Basics > Versions > Scenario Versions
+Which of our sites is the biggest?,everyday,model_structure.md > Model Structure > Hospitals and Entities
+"We're opening a new ward, how early do I need to ask for its number?",everyday,model_structure.md > Model Structure > Departments
+Can we get rid of a cost centre that nobody uses any more?,everyday,model_structure.md > Model Structure > Departments
+Do I need to put a minus sign in front of expenses when I type them in?,everyday,model_structure.md > Model Structure > Account Conventions
+Who decides what the franc is worth in our plan?,everyday,model_structure.md > Model Structure > Currency and Inflation > Exchange Rates
+Do we bump up rent for rising prices?,everyday,model_structure.md > Model Structure > Currency and Inflation > Inflation Rates
+Who types in how long people stay in hospital?,everyday,patient_revenue.md > Patient Revenue > Inpatient Revenue
+Do we still earn anything if someone doesn't turn up for their appointment?,everyday,patient_revenue.md > Patient Revenue > Outpatient Revenue
+Do we set money aside in case insured people don't pay?,everyday,patient_revenue.md > Patient Revenue > Bad Debt
+Where do the junior doctors' salaries show up?,everyday,workforce_planning.md > Workforce Planning > Positions and Vacancies
+Do we knock something off for jobs that take ages to fill?,everyday,workforce_planning.md > Workforce Planning > Positions and Vacancies
+How much extra do people get for working on a Sunday?,everyday,workforce_planning.md > Workforce Planning > Nursing Shifts > Shift Pattern
+"My team will be working lots of extra hours, do I have to explain that to anyone?",everyday,workforce_planning.md > Workforce Planning > Nursing Shifts > Overtime
+What do we pay per hour for temps on the ward?,everyday,workforce_planning.md > Workforce Planning > Nursing Shifts > Agency Nurses
+How big a raise should I assume for my people next year?,everyday,workforce_planning.md > Workforce Planning > Pay Increases
+How do we work out what we'll spend on gloves and bandages?,everyday,supplies_and_equipment.md > Supplies and Equipment > Medical Supplies > Consumables
+Why can't I find the really expensive cancer medicine in my numbers?,everyday,supplies_and_equipment.md > Supplies and Equipment > Medical Supplies > Drug Costs
+"I need a new 2,000 euro monitor, is that an investment or just a normal expense?",everyday,supplies_and_equipment.md > Supplies and Equipment > Equipment > Capital Requests
+"I entered a journal yesterday but it isn't showing up, why?",everyday,data_and_allocations.md > Data Loads and Allocations > Data Loads > General Ledger Load
+"An import got rejected, how do I run it again once it's fixed?",everyday,data_and_allocations.md > Data Loads and Allocations > Data Loads > Load Errors
+How do they decide how much of the IT bill lands on my hospital?,everyday,data_and_allocations.md > Data Loads and Allocations > Shared Service Allocations
+"I already handed in my numbers but want to change something, why can't I edit?",everyday,governance_and_reporting.md > Governance and Reporting > Budget Approval
+Who is able to look at what individual people earn?,everyday,governance_and_reporting.md > Governance and Reporting > Access Roles
+"Copying a huge block from my spreadsheet freezes, what can I do?",everyday,governance_and_reporting.md > Governance and Reporting > Known Problems
+What share of patient days comes from emergency admissions?,uncovered,
+Who is the external auditor of Lindenfield Hospitals?,uncovered,
+How is parking income at the hospitals planned?,uncovered,
+Which supplier delivers the gloves and syringes?,uncovered,
+What is the pension contribution rate for nursing staff?,uncovered,
+How many wards does the Altmoor hospital have?,uncovered,
+How are donations and research grants entered in the budget?,uncovered,
+What is the interest rate on the equipment loans?,uncovered,
+Is there a training course for new planners?,uncovered,
+Which general ledger software do the hospitals use?,uncovered,
+What was the operating margin in the last fiscal year?,uncovered,
+How is patient catering charged to the departments?,uncovered,
+Can scenario versions be shared with people outside the group?,uncovered,
+Who is the deputy of the model owner when she is on holiday?,uncovered,
+What is the discount percentage for private insurance patients?,uncovered,
+How is leased equipment treated in the capital plan?,uncovered,
+How are unused vacation days accrued for nurses?,uncovered,
+How many nurses work at Lindenfield Central?,uncovered,
+Is there a mobile app?,uncovered,
+How much does the software licence cost us each year?,uncovered,
+Do we plan energy and heating bills by building?,uncovered,
+Where are the servers located?,uncovered,
+What happens to our numbers if we buy another clinic chain?,uncovered,
+Does the tool work in French?,uncovered,
+How do we handle VAT on purchases?,uncovered,
+What is Inpatient Revenue made of?,dependency,Average_Daily_Rate;Patient_Days
+Which accounts feed directly into Net Patient Revenue?,dependency,Bad_Debt_Provision;Contract_Discounts;Gross_Patient_Revenue
+How is Total_Operating_Cost calculated?,dependency,Depreciation_Expense;Drug_Cost;Medical_Supplies_Cost;Shared_Service_Charge;Total_Staff_Cost
+What goes into the total staff cost?,dependency,Agency_Cost;Nursing_Base_Pay;Overtime_Pay;Payroll_Taxes
+Show me the inputs of Overtime_Pay.,dependency,Nurse_Hourly_Rate;Nursing_Hours;Overtime_Share
+Which accounts do I need to work out the medical supplies cost?,dependency,Outpatient_Visits;Patient_Days;Supply_Cost_Per_Day;Supply_Cost_Per_Visit
+What does Drug_Cost depend on?,dependency,Drug_Cost_Per_Day;Drug_Inflation_Rate;Patient_Days
+Payroll taxes are based on which accounts?,dependency,Nursing_Base_Pay;Overtime_Pay;Payroll_Tax_Rate
+From which accounts is the Operating Margin derived?,dependency,Net_Patient_Revenue;Total_Operating_Cost
+What are the building blocks of the bad debt provision?,dependency,Gross_Patient_Revenue;Self_Pay_Share
+Which accounts use Patient_Days?,dependency,Drug_Cost;Inpatient_Revenue;Medical_Supplies_Cost;Nursing_Hours
+Where is Gross Patient Revenue used?,dependency,Bad_Debt_Provision;Contract_Discounts;Net_Patient_Revenue
+"If I change the nurse hourly rate, which accounts are hit directly?",dependency,Nursing_Base_Pay;Overtime_Pay
+What depends on Nursing_Hours?,dependency,Nursing_Base_Pay;Overtime_Pay
+Which calculations refer to Outpatient Visits?,dependency,Medical_Supplies_Cost;Outpatient_Revenue
+Net_Patient_Revenue is an input to which accounts?,dependency,Operating_Margin;Operating_Margin_Percent
+Which account picks up the shared service charge?,dependency,Total_Operating_Cost
+What would be affected directly by a change in Overtime Pay?,dependency,Payroll_Taxes;Total_Staff_Cost
+"Who consumes Agency_Cost downstream, one step only?",dependency,Total_Staff_Cost
+In which formulas does Operating_Margin appear?,dependency,Operating_Margin_Percent

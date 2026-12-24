@@ -1,0 +1,7 @@
+Account,Formula
+Revenue_Total,ACCT.Subscription_Revenue + ACCT.Services_Revenue
+Subscription_Revenue,ACCT.Bookings * ACCT.Recognition_Rate
+Gross_Margin,ACCT.Revenue_Total - ACCT.Cost_of_Revenue
+Benefits,ACCT.Base_Salary * ACCT.Benefits_Rate
+Total_Personnel_Cost,ACCT.Base_Salary + ACCT.Bonus + ACCT.Benefits
+Operating_Income,ACCT.Gross_Margin - ACCT.Total_Personnel_Cost - ACCT.Operating_Expenses

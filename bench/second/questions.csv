@@ -1,0 +1,106 @@
+Question,Type,Expected
+When does the fiscal year start and end?,documentation,calendar_and_versions.md > Calendar and Versions > Fiscal Calendar
+When is the annual budget opened and when does it close?,documentation,calendar_and_versions.md > Calendar and Versions > Planning Versions > Annual Budget
+How many months ahead does the rolling forecast look?,documentation,calendar_and_versions.md > Calendar and Versions > Planning Versions > Rolling Forecast
+How many scenario versions may exist at one time?,documentation,calendar_and_versions.md > Calendar and Versions > Planning Versions > Scenario Versions
+What are the four tiers of the level hierarchy?,documentation,organization_and_accounts.md > Organization and Accounts > Level Structure
+Who approves a new cost center request?,documentation,organization_and_accounts.md > Organization and Accounts > New Cost Centers
+Which account range is used for overhead?,documentation,organization_and_accounts.md > Organization and Accounts > Account Numbering
+Who owns the statistical accounts?,documentation,organization_and_accounts.md > Organization and Accounts > Statistical Accounts
+What is the default uplift on contract rates?,documentation,revenue.md > Revenue > Freight Revenue > Contract Freight
+What are spot loads capped at as a percent of fleet capacity?,documentation,revenue.md > Revenue > Freight Revenue > Spot Freight
+At what diesel price is the fuel surcharge percentage 0?,documentation,revenue.md > Revenue > Fuel Surcharge
+What is the occupancy cap used for warehousing revenue?,documentation,revenue.md > Revenue > Warehousing Revenue
+Who sets the diesel price assumption?,documentation,fleet_and_fuel.md > Fleet and Fuel > Diesel Price
+What miles per gallon is planned for sleeper tractors?,documentation,fleet_and_fuel.md > Fleet and Fuel > Miles per Gallon
+What is the maintenance rate per mile for trucks under four years old?,documentation,fleet_and_fuel.md > Fleet and Fuel > Vehicle Maintenance
+What vacancy factor is applied to driver roles?,documentation,personnel_and_capital.md > Personnel > Headcount Planning
+When does the merit increase take effect?,documentation,personnel_and_capital.md > Personnel > Merit Increase
+What percent of wages and salaries is planned for benefits and payroll taxes?,documentation,personnel_and_capital.md > Personnel > Benefits and Payroll Taxes
+Which capital requests need sign-off from the Chief Financial Officer?,documentation,personnel_and_capital.md > Capital Expenditure > Capital Requests
+What residual value do tractors carry for depreciation?,documentation,personnel_and_capital.md > Capital Expenditure > Depreciation Lives
+On which basis are IT and HR shared service costs allocated to terminals?,documentation,allocations_and_currency.md > Allocations and Currency > Shared Service Allocation
+Which exchange rate is used for balance sheet accounts?,documentation,allocations_and_currency.md > Allocations and Currency > Exchange Rates
+At what time is the nightly general ledger load of actuals?,documentation,integrations_and_security.md > Integrations > General Ledger Load
+Who clears rejected records from the payroll feed error log?,documentation,integrations_and_security.md > Integrations > Payroll Feed
+What are the four user roles?,documentation,integrations_and_security.md > Security > User Roles
+Who can see individual salaries?,documentation,integrations_and_security.md > Security > Salary Visibility
+What are the three steps of the approval workflow?,documentation,reporting_and_governance.md > Reporting and Governance > Approval Workflow
+On which business day is the monthly report pack issued?,documentation,reporting_and_governance.md > Reporting and Governance > Monthly Report Pack
+How long are audit trail records kept?,documentation,reporting_and_governance.md > Reporting and Governance > Data Retention
+Why can quarterly totals differ from the sum of the months?,documentation,reporting_and_governance.md > Reporting and Governance > Known Issues > Rounding in Quarterly Reports
+Is January in Q3 or Q4 for us?,everyday,calendar_and_versions.md > Calendar and Versions > Fiscal Calendar
+"Once next year's numbers are signed off and out the door, can we still go back and change them?",everyday,calendar_and_versions.md > Calendar and Versions > Planning Versions > Annual Budget
+What happens to my outlook if I just don't touch it this month?,everyday,calendar_and_versions.md > Calendar and Versions > Planning Versions > Rolling Forecast
+I set up a what-if copy a few months ago and now it's gone. Why?,everyday,calendar_and_versions.md > Calendar and Versions > Planning Versions > Scenario Versions
+How many depots do we have in the system?,everyday,organization_and_accounts.md > Organization and Accounts > Level Structure
+I need a new department code set up. How long will that take?,everyday,organization_and_accounts.md > Organization and Accounts > New Cost Centers
+Where do amounts end up if the books have a code the planning tool doesn't recognise?,everyday,organization_and_accounts.md > Organization and Accounts > Account Numbering
+Do things like mileage and number of shipments ever get booked to the ledger?,everyday,organization_and_accounts.md > Organization and Accounts > Statistical Accounts
+Roughly how much of our sales comes from customers on long-term deals?,everyday,revenue.md > Revenue > Freight Revenue > Contract Freight
+Where do we get the price we assume for one-off shipments?,everyday,revenue.md > Revenue > Freight Revenue > Spot Freight
+"Do we charge customers extra when gas gets expensive, and how is that worked out?",everyday,revenue.md > Revenue > Fuel Surcharge
+How much do we charge to keep a pallet in the refrigerated building?,everyday,revenue.md > Revenue > Warehousing Revenue
+Can I put in my own gas price for my site?,everyday,fleet_and_fuel.md > Fleet and Fuel > Diesel Price
+Do we assume trucks burn more in cold weather?,everyday,fleet_and_fuel.md > Fleet and Fuel > Miles per Gallon
+"If one of our trucks gets in a crash, where is the cost of fixing it in the plan?",everyday,fleet_and_fuel.md > Fleet and Fuel > Vehicle Maintenance
+We've been trying to fill a job for ages. Will it drop out of the numbers at some point?,everyday,personnel_and_capital.md > Personnel > Headcount Planning
+"I joined in February, do I get a raise this summer?",everyday,personnel_and_capital.md > Personnel > Merit Increase
+How much on top of pay should I add for a temp?,everyday,personnel_and_capital.md > Personnel > Benefits and Payroll Taxes
+"I want to buy a 6,000 dollar machine. Does it go straight to expense?",everyday,personnel_and_capital.md > Capital Expenditure > Capital Requests
+Over how many years do we write off a laptop?,everyday,personnel_and_capital.md > Capital Expenditure > Depreciation Lives
+Our site just opened. Will we get charged a share of head office costs?,everyday,allocations_and_currency.md > Allocations and Currency > Shared Service Allocation
+Our Toronto people enter numbers in their own money. How does that get turned into dollars?,everyday,allocations_and_currency.md > Allocations and Currency > Exchange Rates
+The books for a month that's already finished were corrected. Can we pull those numbers in again?,everyday,integrations_and_security.md > Integrations > General Ledger Load
+Can people tell who is who from the pay file that comes in?,everyday,integrations_and_security.md > Integrations > Payroll Feed
+I was on leave for four months and now I can't log in. What happened?,everyday,integrations_and_security.md > Security > User Roles
+Why can't I see what each person on my team earns?,everyday,integrations_and_security.md > Security > Salary Visibility
+My numbers were sent back to me. Should there be a reason attached?,everyday,reporting_and_governance.md > Reporting and Governance > Approval Workflow
+How big does a miss have to be before I have to write something about it?,everyday,reporting_and_governance.md > Reporting and Governance > Variance Commentary
+I wiped out my numbers by accident yesterday. Can someone get them back?,everyday,reporting_and_governance.md > Reporting and Governance > Data Retention
+It takes forever when I hit save on the staffing page. Anything I can do?,everyday,reporting_and_governance.md > Reporting and Governance > Known Issues > Slow Saves on the Position Sheet
+What is the expected revenue growth for next fiscal year?,uncovered,
+Who is the Chief Financial Officer?,uncovered,
+How many trucks are in the fleet?,uncovered,
+What is the planned driver turnover rate?,uncovered,
+How do I reset my password?,uncovered,
+What is the corporate income tax rate in the plan?,uncovered,
+Which software vendor provides the planning tool?,uncovered,
+How is interest on debt planned?,uncovered,
+Which bank holds the revolving credit facility?,uncovered,
+How are customer rebates planned?,uncovered,
+What payment terms do we give contract freight customers?,uncovered,
+What is the bad debt percentage?,uncovered,
+How many vacation days do drivers get?,uncovered,
+What is the per diem rate for drivers on overnight trips?,uncovered,
+When does the union labor agreement expire?,uncovered,
+How much is budgeted for tractor insurance premiums?,uncovered,
+What is the depreciation life for warehouse buildings?,uncovered,
+What diesel hedging contracts are in place?,uncovered,
+How are toll costs allocated to lanes?,uncovered,
+What is the fuel surcharge in Mexico?,uncovered,
+Which terminals are in the West region?,uncovered,
+What training must a new planner complete before getting access?,uncovered,
+Does the model include carbon emissions per mile?,uncovered,
+What was the operating ratio last year?,uncovered,
+Who covers for the Model Administrator during holidays?,uncovered,
+What goes into Contract Freight?,dependency,Contract_Miles;Contract_Rate
+Which accounts make up Total Revenue?,dependency,Freight_Revenue;Fuel_Surcharge;Warehousing_Revenue
+How is Warehousing Revenue calculated?,dependency,Occupancy_Pct;Pallet_Positions;Storage_Rate
+What do we need to work out Fuel Gallons?,dependency,Miles_Per_Gallon;Total_Miles
+Break down Direct Cost for me.,dependency,Driver_Wages;Fuel_Cost;Maintenance_Cost
+What feeds Maintenance Cost?,dependency,Accident_Repairs;Maintenance_Rate;Total_Miles
+Which inputs drive Benefits Cost?,dependency,Benefits_Pct;Driver_Wages;Staff_Salaries
+What does Operating Income depend on?,dependency,Benefits_Cost;Depreciation_Expense;Gross_Margin;Staff_Salaries
+What is Total Miles the sum of?,dependency,Contract_Miles;Empty_Miles;Spot_Miles
+Show me the components of Operating Ratio.,dependency,Operating_Income;Total_Revenue
+Which accounts use Contract Miles?,dependency,Contract_Freight;Total_Miles
+Where is Contract Freight used?,dependency,Freight_Revenue;Fuel_Surcharge
+"If Total Miles changes, what else moves directly?",dependency,Fuel_Gallons;Maintenance_Cost
+What gets hit first if I change the Diesel Price?,dependency,Fuel_Cost
+Which formulas reference Total Revenue?,dependency,Gross_Margin;Operating_Ratio
+Who uses Staff Salaries in their calculation?,dependency,Benefits_Cost;Operating_Income
+What depends on Driver Wages?,dependency,Benefits_Cost;Direct_Cost
+Gross Margin flows into which account?,dependency,Operating_Income
+"Does anything pull from Spot Loads, and if so what?",dependency,Spot_Freight
+Which account would be directly affected by a change to Fuel Gallons?,dependency,Fuel_Cost
