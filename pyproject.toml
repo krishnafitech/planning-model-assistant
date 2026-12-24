@@ -7,7 +7,7 @@ name = "planning-model-assistant"
 version = "1.1.0"
 description = "Answer questions about a planning model from its documentation, with sources"
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "Proprietary" }
 requires-python = ">=3.10"
 dependencies = ["pandas>=2.0"]
 
